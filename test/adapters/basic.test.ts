@@ -31,6 +31,12 @@ export async function test_basic() {
   const mp4 = resolveEmbed("https://cdn.example.com/video.mp4");
   ok(mp4);
   assert.equal(mp4.descriptor.kind, "video");
-}
 
+  for (const extension of ["m4a", "aac", "wav", "oga", "opus"]) {
+    const audio = resolveEmbed(`https://cdn.example.com/audio.${extension}?v=1#preview`);
+    ok(audio);
+    assert.equal(audio.descriptor.kind, "audio");
+    assert.equal(audio.descriptor.provider, "file");
+  }
+}
 
