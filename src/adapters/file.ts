@@ -2,7 +2,10 @@ import { Adapter, EmbedDescriptor } from "../core/types.js";
 import { getOriginForCsp } from "../core/url.js";
 
 const VIDEO_EXT = [".mp4", ".webm"];
-const AUDIO_EXT = [".mp3", ".ogg"];
+// Keep this list to formats that are conventionally audio-only. `.webm` is
+// intentionally treated as video because the extension alone cannot tell
+// whether its container holds audio or video.
+const AUDIO_EXT = [".mp3", ".ogg", ".oga", ".wav", ".m4a", ".aac", ".opus"];
 const HLS_EXT = [".m3u8"];
 
 function endsWithAny(path: string, exts: string[]): boolean {
@@ -55,5 +58,4 @@ const adapter: Adapter = {
 };
 
 export default adapter;
-
 

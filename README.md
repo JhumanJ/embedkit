@@ -105,6 +105,7 @@ function handleSubmit(url: string) {
 ## What it does
 
 - Detects provider from a URL
+- Recognizes direct audio files (`.mp3`, `.ogg`, `.oga`, `.wav`, `.m4a`, `.aac`, `.opus`)
 - Extracts identifiers and useful parameters (e.g. YouTube start time)
 - Returns a normalized JSON descriptor for safe, client-only rendering
 - No network requests, no oEmbed
